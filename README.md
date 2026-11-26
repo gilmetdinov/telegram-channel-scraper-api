@@ -19,6 +19,8 @@ Python 3.9+ or Node 18+, no packages to install.
 | [examples/posts.mjs](examples/posts.mjs) | Latest posts from Node |
 | [examples/curl.sh](examples/curl.sh) | One curl command |
 
+How the public preview works and how to parse it yourself: [How to scrape a public Telegram channel without the Telegram API](https://dev.to/picdev/how-to-scrape-a-public-telegram-channel-without-the-telegram-api-4317).
+
 ## What you get for each post
 
 ```json
