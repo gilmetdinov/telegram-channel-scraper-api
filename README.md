@@ -84,6 +84,8 @@ Set `includeComments: true` and each post is followed by its comments as separat
 
 A real record from a run, with the names and the text replaced. Use it for sentiment analysis, brand monitoring or community research: [comments.py](examples/comments.py) writes them to CSV in one call.
 
+How the discussion widget works and how to page through comments yourself: [How to scrape comments from a Telegram channel without the API](https://dev.to/picdev/how-to-scrape-comments-from-a-telegram-channel-without-the-api-2325).
+
 ## Telegram channel monitor without a bot
 
 The usual way to follow a channel from code is a Telethon or Pyrogram userbot: you register an app, log in with a phone number, keep a session file and handle flood waits. For public channels none of that is needed.
