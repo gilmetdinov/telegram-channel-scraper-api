@@ -127,6 +127,8 @@ With `keywords` it is a keyword alert: only new posts that mention your words ar
 
 Runs with no new posts send nothing. A failed delivery does not fail the run: the posts are in the dataset either way. If you would rather keep delivery in your own code, [monitor_to_webhook.py](examples/monitor_to_webhook.py) still does that.
 
+The do-it-yourself version, a cron script with keyword search and a state file: [Telegram keyword alerts in Slack or Discord, without a bot or the Telegram API](https://dev.to/picdev/telegram-keyword-alerts-in-slack-or-discord-without-a-bot-or-the-telegram-api-26bm).
+
 ## Input
 
 | Field | Meaning |
