@@ -1,4 +1,4 @@
-# Telegram channel scraper API: posts, comments, keyword search and a new-posts monitor
+# Telegram channel scraper API: posts, comments, keyword search, new-posts monitor and alerts
 
 Examples in Python, Node and curl for getting posts and comments from public Telegram channels as JSON, without a Telegram account, phone number, `api_id` or proxies. They call the [Telegram Channel Scraper](https://apify.com/picdev/telegram-channel-scraper-posts-monitor) Actor on Apify, which reads the public web preview that Telegram publishes for every public channel.
 
@@ -92,6 +92,41 @@ The usual way to follow a channel from code is a Telethon or Pyrogram userbot: y
 
 With `onlyNewPosts: true` the Actor stores the ID of the last post it returned for each channel in your Apify account and skips everything older on the next run. Run [monitor_to_webhook.py](examples/monitor_to_webhook.py) from cron every 15 minutes, or put the Actor on an Apify schedule, and you have a feed of new posts with no state on your side. `monitorName` keeps several independent monitors apart.
 
+## Telegram alerts to Slack, Discord, Telegram or a webhook
+
+Since version 0.3 the Actor delivers new posts itself, so a scheduled run needs no code on your side at all. Add a destination to the monitor input:
+
+```json
+{
+  "channels": ["durov", "telegram"],
+  "keywords": ["TON", "premium"],
+  "onlyNewPosts": true,
+  "monitorName": "ton-alerts",
+  "webhookUrl": "https://hooks.slack.com/services/..."
+}
+```
+
+| Destination | Input | What arrives |
+|---|---|---|
+| Slack | `webhookUrl` with a Slack incoming webhook | one message per post: channel, text, link |
+| Discord | `webhookUrl` with a Discord webhook | one message per post: channel, text, link |
+| Your Telegram chat | `telegramBotToken` + `telegramChatId` | one message per post, sent by your bot |
+| n8n, Make, Zapier, your API | `webhookUrl` with any other HTTPS URL | one JSON POST with the full post records |
+
+With `keywords` it is a keyword alert: only new posts that mention your words are saved and sent. Without them every new post goes out. Chat destinations get at most `maxAlertsPerRun` messages per run (default 20) and one line with the count of the rest; a JSON webhook gets everything:
+
+```json
+{
+  "event": "telegram.new_posts",
+  "monitorName": "ton-alerts",
+  "count": 2,
+  "total": 2,
+  "posts": [{ "channel": "durov", "postId": 584, "url": "https://t.me/durov/584", "text": "..." }]
+}
+```
+
+Runs with no new posts send nothing. A failed delivery does not fail the run: the posts are in the dataset either way. If you would rather keep delivery in your own code, [monitor_to_webhook.py](examples/monitor_to_webhook.py) still does that.
+
 ## Input
 
 | Field | Meaning |
@@ -101,6 +136,9 @@ With `onlyNewPosts: true` the Actor stores the ID of the last post it returned f
 | `keywords` | search the channel's whole history for these words |
 | `postedWithinDays`, `dateFrom` | date filters |
 | `onlyNewPosts`, `monitorName` | monitor mode |
+| `webhookUrl` | send new posts to Slack, Discord or any HTTPS endpoint |
+| `telegramBotToken`, `telegramChatId` | send new posts to your Telegram chat through your bot |
+| `maxAlertsPerRun` | cap on chat messages per run, default 20 |
 | `includeComments`, `maxCommentsPerPost` | add the comments under each post, newest first |
 | `includeHtml` | add the post HTML with formatting |
 
