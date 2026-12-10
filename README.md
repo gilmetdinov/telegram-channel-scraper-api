@@ -108,9 +108,9 @@ Since version 0.3 the Actor delivers new posts itself, so a scheduled run needs 
 
 | Destination | Input | What arrives |
 |---|---|---|
-| Slack | `webhookUrl` with a Slack incoming webhook | one message per post: channel, text, link |
-| Discord | `webhookUrl` with a Discord webhook | one message per post: channel, text, link |
-| Your Telegram chat | `telegramBotToken` + `telegramChatId` | one message per post, sent by your bot |
+| Slack | `webhookUrl` with a Slack incoming webhook | a card per post: channel name, text, link, views and reactions |
+| Discord | `webhookUrl` with a Discord webhook | an embed per post: channel, text, post photo or video thumbnail, views, reactions |
+| Your Telegram chat | `telegramBotToken` + `telegramChatId` | a formatted message per post, sent by your bot |
 | n8n, Make, Zapier, your API | `webhookUrl` with any other HTTPS URL | one JSON POST with the full post records |
 
 With `keywords` it is a keyword alert: only new posts that mention your words are saved and sent. Without them every new post goes out. Chat destinations get at most `maxAlertsPerRun` messages per run (default 20) and one line with the count of the rest; a JSON webhook gets everything:
